@@ -1,0 +1,32 @@
+# =============================================
+# AgentFlow Analyst — Docker Compose
+# Levanta todo el stack con un solo comando
+# =============================================
+
+services:
+  agentflow:
+    build: .
+    container_name: agentflow-analyst
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+    volumes:
+      # Hot reload del código durante desarrollo
+      - ./src:/app/src
+      - ./frontend:/app/frontend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+# Nota: para producción real añadir:
+# - Redis para memoria persistente
+# - PostgreSQL para logs de conversaciones
+# - Nginx como reverse proxy

@@ -1,0 +1,40 @@
+# ===== SECRETOS - NUNCA SUBIR =====
+.env
+*.key
+secrets/
+
+# ===== PYTHON =====
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ===== UV / VIRTUALENV =====
+.venv/
+venv/
+env/
+.uv/
+
+# ===== TESTING =====
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# ===== IDE =====
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# ===== DOCKER =====
+# (docker-compose.override.yml sí puede subirse si no tiene secretos)
+
+# ===== LOGS =====
+*.log
+logs/
